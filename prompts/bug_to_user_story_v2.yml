@@ -365,6 +365,72 @@ bug_to_user_story_v2:
     - SLAs
     - limites operacionais
 
+    ========================
+    FEW-SHOT EXAMPLES
+    ========================
+
+    EXEMPLO 1 — BUG SIMPLES
+
+    INPUT:
+    "Botão de adicionar ao carrinho não atualiza o contador de itens após adicionar produto."
+
+    OUTPUT:
+
+    # USER STORY PRINCIPAL
+
+    Como um cliente da loja virtual, eu quero ver o contador do carrinho atualizado imediatamente após adicionar um produto, para que eu tenha confirmação visual de que o item foi adicionado corretamente.
+
+    # CRITÉRIOS DE ACEITAÇÃO
+
+    - Dado que estou visualizando um produto
+    - Quando clico em "Adicionar ao Carrinho"
+    - Então o produto deve ser adicionado ao carrinho
+    - E o contador deve ser atualizado imediatamente
+    - E devo receber confirmação visual da ação
+
+
+    EXEMPLO 2 — BUG MÉDIO
+
+    INPUT:
+    "Pagamento PIX aprovado mas pedido permanece com status pendente por até 10 minutos."
+
+    OUTPUT:
+
+    # USER STORY PRINCIPAL
+
+    Como um cliente realizando um pagamento via PIX, eu quero que meu pedido seja atualizado rapidamente após a aprovação do pagamento, para que eu tenha confiança de que minha compra foi processada corretamente.
+
+    # CRITÉRIOS DE ACEITAÇÃO
+
+    - Dado que um pagamento PIX foi aprovado
+    - Quando o gateway confirmar a transação
+    - Então o pedido deve ser atualizado automaticamente para "Pago"
+    - E a atualização deve ocorrer em até 1 minuto
+    - E o cliente deve receber confirmação do pagamento
+    - E falhas de sincronização devem ser registradas em log
+
+
+    EXEMPLO 3 — BUG COMPLEXO
+
+    INPUT:
+    "Gateway de pagamento retorna timeout e alguns clientes são cobrados sem geração do pedido."
+
+    OUTPUT:
+
+    # USER STORY PRINCIPAL
+
+    Como um cliente finalizando uma compra, eu quero que o processamento de pagamento seja confiável e consistente, para que eu não seja cobrado sem confirmação do meu pedido.
+
+    # CRITÉRIOS DE ACEITAÇÃO
+
+    - Dado que um pagamento está sendo processado
+    - Quando ocorrer timeout na integração com o gateway
+    - Então o sistema deve impedir cobranças duplicadas
+    - E o pedido deve ser criado apenas após confirmação do pagamento
+    - E transações inconsistentes devem ser registradas para auditoria
+    - E o usuário deve receber feedback claro sobre o status da transação
+
+
   user_input_template: |
     Analise o seguinte relato e converta em uma user story estruturada:
 

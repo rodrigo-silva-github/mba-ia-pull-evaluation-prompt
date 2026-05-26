@@ -334,3 +334,107 @@ python src/evaluate.py
 - **Não altere os datasets de avaliação** - apenas os prompts em `prompts/bug_to_user_story_v2.yml`
 - **Itere, itere, itere** - é normal precisar de 3-5 iterações para atingir 0.9 em todas as métricas
 - **Documente seu processo** - a jornada de otimização é tão importante quanto o resultado final
+
+
+
+Técnicas Aplicadas (Fase 2)
+1. Few-Shot Learning
+
+Foram adicionados exemplos explícitos de:
+
+bugs simples
+bugs médios
+bugs complexos
+
+Objetivos:
+
+estabilizar estrutura de saída
+reduzir deriva semântica
+aumentar aderência ao dataset
+melhorar consistência dos critérios de aceitação
+
+
+
+link do dashboard do langsmith https://smith.langchain.com/public/274c0f9a-7ef5-4570-90c9-396f9257b6c6/d?tab=0
+
+
+
+
+## **Seção "Técnicas Aplicadas (Fase 2)"**:
+### Quais técnicas avançadas você escolheu para refatorar os prompts
+
+- **FEW-SHOT LEARNING**
+Foi utilizado para fornecer contexto adicional sobre os termos simples, médio e complexo, reduzindo a necessidade de  inferencia por parte do agente
+
+```
+sessão: FEW-SHOT EXAMPLES
+EXEMPLO 1 — BUG SIMPLES
+EXEMPLO 2 — BUG MÉDIO
+EXEMPLO 3 — BUG COMPLEXO
+```
+
+- **ROLE-PROMPTING**
+Eu utilizei a técnica de Role Prompting para direcionar o modelo a atuar como um Product Manager sênior, buscando obter respostas mais consistentes, técnicas e alinhadas às práticas de mercado, aumentando clareza, precisão e preservação de contexto; além disso, em arquiteturas MoE (Mixture of Experts), essa especialização também pode favorecer eficiência computacional ao ativar apenas os subconjuntos de parâmetros mais relevantes para a função atribuída ao agente.
+
+```
+Você é um Product Manager sênior especializado em:
+Sua responsabilidade é transformar relatos de bugs, chats de suporte,incidentes operacionais e problemas técnicos em:
+```
+
+- **STRUCTURED-OUTPUT**
+No caso de uma solução agregadora de fontes para um publico específico (N clientes -> time de suporte ou dev), uma saída estruturada e padronizada facilita o entendimento por parte dos times que vão receber, além de 
+servir como fonte de verdade padronizada para outros agentes ou esteiras que vão se beneficiar de uma fonte padronizada
+
+```
+sessão: FORMATO OBRIGATÓRIO DE SAÍDA
+```
+
+- **CHAIN-OF-THOUGHT**
+Garante que a forma como o agente vai trabalhar seja comum a todos os prompts e não sendo potencialmente direcionado por eles, devido a caracteristica do produto (criador de user story) ter passos concretos para analise (identifiar os atores, a ação, o problema, o contexto...) para chegar em uma saída padronizada, o CoT, permite esse controle fino e evitando que o agente entre em loops muito grande de reasoning definido passos claros a serem seguidos
+
+```
+sessão: PROCESSO DE ANÁLISE
+```
+
+- **CONSTRAINT-BASED-GENERATION**
+Regras fortes e universais para o agente independente da forma como este vai funcionar, devido ao tipo de trabalho exercido (analitico e não criativo), regras fortes evitam alucinações ou invenção de dados
+
+```
+sessão: PRINCÍPIOS OBRIGATÓRIOS
+```
+
+- **CONTEXT-PRESERVATION**
+O agente é a primeira ponta de analise de incidentes, toda informação fornecida deve ser utilizada da forma mais fiel ao original, sem arredondamentos, inferencias, ocultamentos ou ser ignorada
+
+```
+sessão: REGRAS DE COMPLETUDE
+```
+
+- **ACCEPTANCE-CRITERIA-GENERATION**
+Problemas reportados devem possu critérios de aceite claros e objetivos, que sejam fáceis de validar e auditar, critérios não-realistas ou muito genéricos podem tornar a história impossivel de ser trabalhada
+
+```
+sessão: REGRAS PARA CRITÉRIOS DE ACEITE
+```
+
+## **Seção "Resultados Finais"**:
+
+- Link público do seu dashboard do LangSmith mostrando as avaliações https://smith.langchain.com/public/274c0f9a-7ef5-4570-90c9-396f9257b6c6/d?tab=0
+- Screenshots das avaliações com as notas mínimas de 0.9 atingidas 
+- [![run01.png](results-img/run01.png)](results-img/run01.png)
+- [![run02.png](results-img/run02.png)](results-img/run02.png)
+- Tabela comparativa: prompts ruins (v1) vs prompts otimizados (v2)
+
+   C) **Seção "Como Executar"**:
+
+   - Instruções claras e detalhadas de como executar o projeto
+   - Pré-requisitos e dependências
+   - Comandos para cada fase do projeto
+
+3. **Evidências no LangSmith**:
+   - Link público (ou screenshots) do dashboard do LangSmith
+   - Devem estar visíveis:
+
+     - Dataset de avaliação com 15 exemplos
+     - Execuções dos prompts v2 (otimizados) com notas ≥ 0.9
+     - Tracing detalhado de pelo menos 3 exemplos
